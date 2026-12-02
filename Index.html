@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhay ♥ Dhakshita · 9 Months</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#ff8fab;--deep:#ff5d8f;--gold:#f6c6a8;--ink:#fff0f5;--bg:#1a0b1f;--glass:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at top,#3a1245,#1a0b1f 60%);color:var(--ink);font-family:Quicksand,sans-serif;overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden;height:100vh}
+#bg{position:fixed;inset:0;z-index:0}
+h1,h2{font-family:'Dancing Script',cursive;font-weight:700;color:var(--gold);text-shadow:0 0 24px rgba(255,93,143,.6)}
+h2{font-size:clamp(2rem,8vw,3.2rem);text-align:center;margin-bottom:1.5rem}
+section{position:relative;z-index:1;min-height:100vh;padding:5rem 1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 10px 40px rgba(255,93,143,.2)}
+button{font:inherit;cursor:pointer;border:0;border-radius:50px;padding:.9rem 2rem;color:#fff;background:linear-gradient(135deg,var(--deep),#c2185b);box-shadow:0 8px 24px rgba(255,93,143,.5);transition:transform .2s}
+button:active{transform:scale(.94)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* lock */
+#lock{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:radial-gradient(ellipse at center,#4a1556,#150818);text-align:center;padding:1.5rem;transition:opacity 1s,visibility 1s}
+#lock.gone{opacity:0;visibility:hidden}
+#lock h1{font-size:2.6rem}
+#lock input{width:min(300px,80vw);padding:1rem;border-radius:50px;border:1px solid var(--rose);background:var(--glass);color:#fff;text-align:center;font-size:1.2rem;letter-spacing:.15em}
+.shake{animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+#hint{opacity:.7;font-size:.95rem;min-height:1.4em}
+/* gift */
+#gift{font-size:7rem;cursor:pointer;animation:beat 1.4s infinite;filter:drop-shadow(0 0 30px var(--deep));background:none;box-shadow:none;padding:0}
+@keyframes beat{50%{transform:scale(1.15)}}
+#hero h1{font-size:clamp(2.6rem,12vw,5rem);text-align:center;line-height:1.1}
+#hero p{margin:.8rem 0 1.5rem;opacity:.85;text-align:center}
+.scrollcue{margin-top:2rem;animation:bob 1.6s infinite;opacity:.8}
+@keyframes bob{50%{transform:translateY(10px)}}
+/* counter */
+#count{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;width:min(460px,100%)}
+.num{padding:1.4rem 1rem;text-align:center}
+.num b{display:block;font-size:2.8rem;color:var(--gold);text-shadow:0 0 18px var(--deep)}
+.num span{opacity:.75}
+/* timeline */
+#tl{display:grid;gap:1.4rem;width:min(520px,100%);perspective:900px}
+.mem{padding:1.3rem;opacity:0;transform:rotateX(40deg) translateY(60px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.mem.in{opacity:1;transform:none}
+.mem h3{font-family:'Dancing Script';font-size:1.7rem;color:var(--rose)}
+.mem small{opacity:.6}
+/* flip */
+#flips{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;width:min(520px,100%)}
+.flip{height:150px;perspective:800px;cursor:pointer}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip.on>div{transform:rotateY(180deg)}
+.flip p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:.8rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:.95rem}
+.flip .f{font-size:2.4rem}.flip .b{transform:rotateY(180deg)}
+/* game */
+#arena{position:relative;width:min(420px,100%);height:340px;overflow:hidden;margin-top:1rem}
+.fall{position:absolute;top:-50px;font-size:2.2rem;cursor:pointer;user-select:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(420px) rotate(25deg)}}
+#score{font-size:1.4rem;color:var(--gold)}
+#secret{display:none;margin-top:1rem;padding:1.2rem;text-align:center;max-width:420px}
+/* scratch */
+#scwrap{position:relative;width:300px;height:170px;border-radius:20px;overflow:hidden}
+#prize{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;background:linear-gradient(135deg,#ffd6e0,#ffc2d1);color:#7a1038;font-weight:600;font-size:1.15rem}
+#scratch{position:absolute;inset:0;touch-action:none}
+/* voice */
+#play{font-size:1.2rem}
+#vmsg{margin-top:1rem;opacity:.7;text-align:center;max-width:320px}
+/* finale */
+#letter{white-space:pre-wrap;width:min(520px,100%);padding:1.6rem;line-height:1.8;min-height:260px;font-size:1.05rem}
+#ask{margin-top:1.5rem;text-align:center;display:none;min-height:150px}
+#ask h2{font-size:2rem}
+#no{background:#555;box-shadow:none;position:relative}
+#fx{position:fixed;inset:0;z-index:50;pointer-events:none}
+#music{position:fixed;top:max(.8rem,env(safe-area-inset-top));right:.8rem;z-index:60;padding:.6rem .9rem;font-size:1.2rem}
+.trail{position:fixed;z-index:70;pointer-events:none;font-size:16px;animation:tr 1s forwards}
+@keyframes tr{to{transform:translateY(-40px) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+
+<div id="lock">
+  <h1>For Dhakshita 💗</h1>
+  <p>Enter the day we first met</p>
+  <input id="pw" inputmode="numeric" placeholder="DD-MM-YYYY" autocomplete="off" aria-label="Password">
+  <button id="unlock">Unlock</button>
+  <p id="hint"></p>
+</div>
+
+<button id="music" class="glass" aria-label="Toggle music" style="display:none">🔇</button>
+
+<main hidden id="main">
+<section id="hero">
+  <h1>Happy 9 Months,<br>Dhakshita 💕</h1>
+  <p>A little world I built just for you.</p>
+  <button id="gift" aria-label="Open gift">🎁</button>
+  <p>Tap the gift</p>
+  <div class="scrollcue" id="cue" style="visibility:hidden">Scroll down ↓</div>
+</section>
+
+<section>
+  <h2>Our time together</h2>
+  <div id="count"></div>
+  <p style="margin-top:1.5rem;opacity:.8;text-align:center">Since 3 March 2026, and counting every second 💞</p>
+</section>
+
+<section>
+  <h2>Nine months, nine moments</h2>
+  <div id="tl"></div>
+</section>
+
+<section>
+  <h2>Why I love you</h2>
+  <p style="margin-bottom:1rem;opacity:.7">Tap a card</p>
+  <div id="flips"></div>
+</section>
+
+<section>
+  <h2>Catch the hearts</h2>
+  <p>Catch 9 hearts to unlock a secret</p>
+  <p id="score">0 / 9</p>
+  <div id="arena" class="glass"></div>
+  <button id="start" style="margin-top:1rem">Start</button>
+  <div id="secret" class="glass"></div>
+</section>
+
+<section>
+  <h2>Scratch your surprise</h2>
+  <div id="scwrap"><div id="prize"></div><canvas id="scratch" width="300" height="170"></canvas></div>
+</section>
+
+<section>
+  <h2>A message from me</h2>
+  <button id="play">▶ Play my voice note</button>
+  <p id="vmsg"></p>
+</section>
+
+<section id="finale">
+  <h2>My letter to you</h2>
+  <div id="letter" class="glass"></div>
+  <div id="ask">
+    <h2>Will you stay with me for the next 9 months?</h2>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No</button>
+  </div>
+</section>
+</main>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<audio id="voice" src="voice.mp3" preload="none"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ EDIT YOUR CONTENT HERE ============ */
+const CFG={
+  start:new Date(2026,2,3,0,0,0),            // 3 March 2026
+  passwords:['332026','03032026'],           // 3-3-2026 (any separators work)
+  months:[
+    ["Month 1 · April","The first weeks of us. Write your memory here."],
+    ["Month 2 · May","Write a memory from this month."],
+    ["Month 3 · June","Write a memory from this month."],
+    ["Month 4 · July","Write a memory from this month."],
+    ["Month 5 · August","Write a memory from this month."],
+    ["Month 6 · September","Half a year together! Add your memory."],
+    ["Month 7 · October","Write a memory from this month."],
+    ["Month 8 · November","Write a memory from this month."],
+    ["Month 9 · December","Today. Nine months of you. 💗"]
+  ],
+  reasons:["Your smile fixes my worst days","You make me feel at home","Your kindness is my favourite thing","You believe in me","Your laugh is my favourite sound","You are simply you, and I love it"],
+  secret:"You caught all 9 hearts! Every one of them is yours, along with mine. 💘",
+  prize:"🎟️ A special date planned by me, your choice of place! (edit this)",
+  voiceMissing:"Add a file named voice.mp3 next to index.html to play my recorded message here.",
+  letter:"Dhakshita,\n\nNine months ago, 3 March 2026, I met you, and my life quietly got better. Every day since has been softer, brighter and happier because you are in it.\n\nThank you for your patience, your smile, and for being my person. I promise to keep choosing you, every single day.\n\nHappy 9 months, my love.\n\n— Abhay 💗"
+};
+/* ================================================= */
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+
+/* lock */
+function norm(v){const t=v.split(/\D+/).filter(Boolean);return t.length===3?t.map(Number).join(''):v.replace(/\D/g,'').replace(/^0+/,'')}
+function tryUnlock(){
+  const v=$('#pw').value.trim(),n=v.replace(/\D/g,'');
+  if(CFG.passwords.includes(n)||CFG.passwords.includes(norm(v))){
+    $('#lock').classList.add('gone');document.body.classList.remove('locked');
+    $('#main').hidden=false;$('#music').style.display='block';initAll();
+  }else{$('#lock').classList.remove('shake');void $('#lock').offsetWidth;$('#pw').classList.add('shake');
+    $('#hint').textContent='Not quite, think of the day we first met 💭';setTimeout(()=>$('#pw').classList.remove('shake'),500)}
+}
+$('#unlock').onclick=tryUnlock;$('#pw').onkeydown=e=>e.key==='Enter'&&tryUnlock();
+
+/* 3D background */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),alpha:true,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,100);C.position.z=12;
+S.add(new THREE.AmbientLight(0xffffff,.6));const L=new THREE.PointLight(0xff8fab,1.6,60);L.position.set(5,5,10);S.add(L);
+const sh=new THREE.Shape();sh.moveTo(0,0);sh.bezierCurveTo(0,-.3,-.5,-.5,-.5,0);sh.bezierCurveTo(-.5,.35,0,.6,0,.9);sh.bezierCurveTo(0,.6,.5,.35,.5,0);sh.bezierCurveTo(.5,-.5,0,-.3,0,0);
+const hg=new THREE.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:4});hg.center();
+const hearts=[];
+for(let i=0;i<22;i++){
+  const m=new THREE.Mesh(hg,new THREE.MeshStandardMaterial({color:[0xff5d8f,0xff8fab,0xf6c6a8,0xe91e63][i%4],roughness:.3,metalness:.3}));
+  m.position.set((Math.random()-.5)*26,(Math.random()-.5)*20,(Math.random()-.5)*10-2);
+  const s=.6+Math.random()*1.3;m.scale.set(s,s,s);m.userData={sp:.2+Math.random()*.5,ph:Math.random()*6,y:m.position.y};
+  S.add(m);hearts.push(m);
+}
+const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<500;i++)sp.push((Math.random()-.5)*60,(Math.random()-.5)*40,-10-Math.random()*20);
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffe3ec,size:.12}));S.add(stars);
+let mx=0,my=0,burst=null;
+function resize(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+function ptr(x,y){mx=x/innerWidth-.5;my=y/innerHeight-.5}
+function doBurst(){
+  const n=240,g=new THREE.BufferGeometry(),p=new Float32Array(n*3),v=[];
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,b=Math.random()*3.14,r=.05+Math.random()*.2;v.push([Math.sin(b)*Math.cos(a)*r,Math.sin(b)*Math.sin(a)*r,Math.cos(b)*r])}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({color:0xff8fab,size:.25,transparent:true}));S.add(pts);burst={pts,v,t:0};
+}
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const t=clock.getElapsedTime();
+  hearts.forEach(h=>{h.rotation.y=t*h.userData.sp;h.rotation.x=Math.sin(t*h.userData.sp+h.userData.ph)*.4;h.position.y=h.userData.y+Math.sin(t*h.userData.sp+h.userData.ph)*.8});
+  const sc=scrollY/(document.body.scrollHeight||1);
+  C.position.x+=(mx*6-C.position.x)*.05;C.position.y+=(-my*4-sc*10-C.position.y)*.05;C.lookAt(0,C.position.y,0);
+  stars.rotation.z=t*.01;
+  if(burst){burst.t++;const a=burst.pts.geometry.attributes.position;for(let i=0;i<burst.v.length;i++){a.array[i*3]+=burst.v[i][0]*burst.t*.08;a.array[i*3+1]+=burst.v[i][1]*burst.t*.08;a.array[i*3+2]+=burst.v[i][2]*burst.t*.08}
+    a.needsUpdate=true;burst.pts.material.opacity=Math.max(0,1-burst.t/90);if(burst.t>90){S.remove(burst.pts);burst=null}}
+  R.render(S,C)})();
+
+/* heart trail + pointer */
+let lastT=0;
+function trail(x,y){const n=performance.now();if(n-lastT<60)return;lastT=n;const e=document.createElement('span');e.className='trail';e.textContent=['💗','💖','✨','💕'][Math.random()*4|0];e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
+addEventListener('pointermove',e=>{ptr(e.clientX,e.clientY);trail(e.clientX,e.clientY)});
+addEventListener('touchmove',e=>{const t=e.touches[0];ptr(t.clientX,t.clientY);trail(t.clientX,t.clientY)},{passive:true});
+
+function initAll(){
+  /* gift */
+  $('#gift').onclick=()=>{doBurst();$('#gift').style.display='none';$('#cue').style.visibility='visible';confetti(80);startMusic()};
+  /* counter */
+  const labels=['Days','Hours','Minutes','Seconds'];
+  $('#count').innerHTML=labels.map(l=>`<div class="num glass"><b data-k="${l}">0</b><span>${l}</span></div>`).join('');
+  function tick(){let d=Math.max(0,Date.now()-CFG.start);const v={Days:Math.floor(d/864e5),Hours:Math.floor(d/36e5)%24,Minutes:Math.floor(d/6e4)%60,Seconds:Math.floor(d/1e3)%60};
+    for(const k in v)$(`[data-k=${k}]`).textContent=v[k]}
+  tick();setInterval(tick,1000);
+  /* timeline */
+  $('#tl').innerHTML=CFG.months.map(m=>`<div class="mem glass"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.3});
+  document.querySelectorAll('.mem').forEach(m=>io.observe(m));
+  /* flips */
+  $('#flips').innerHTML=CFG.reasons.map(r=>`<div class="flip" tabindex="0"><div><p class="f glass">💝</p><p class="b glass">${r}</p></div></div>`).join('');
+  document.querySelectorAll('.flip').forEach(f=>{f.onclick=()=>f.classList.toggle('on');f.onkeydown=e=>e.key==='Enter'&&f.click()});
+  /* game */
+  let score=0,iv=null;
+  $('#start').onclick=()=>{if(iv)return;score=0;$('#score').textContent='0 / 9';$('#secret').style.display='none';
+    iv=setInterval(()=>{const h=document.createElement('span');h.className='fall';h.textContent='💗';h.style.left=Math.random()*85+'%';h.style.animationDuration=(3+Math.random()*2)+'s';
+      h.onpointerdown=()=>{h.remove();score++;$('#score').textContent=score+' / 9';trail(h.getBoundingClientRect().x,h.getBoundingClientRect().y);
+        if(score>=9){clearInterval(iv);iv=null;$('#arena').innerHTML='';$('#secret').textContent=CFG.secret;$('#secret').style.display='block';confetti(120)}};
+      h.onanimationend=()=>h.remove();$('#arena').appendChild(h)},650)};
+  /* scratch */
+  $('#prize').textContent=CFG.prize;
+  const c=$('#scratch'),x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,300,170);g.addColorStop(0,'#e0a3c0');g.addColorStop(1,'#b66ea0');x.fillStyle=g;x.fillRect(0,0,300,170);
+  x.fillStyle='#fff';x.font='600 20px Quicksand';x.textAlign='center';x.fillText('✨ Scratch me ✨',150,92);
+  let down=false,done=false;
+  function sc(e){if(!down||done)return;const r=c.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc((e.clientX-r.left)*300/r.width,(e.clientY-r.top)*170/r.height,22,0,7);x.fill();
+    const d=x.getImageData(0,0,300,170).data;let k=0;for(let i=3;i<d.length;i+=64)if(!d[i])k++;if(k>d.length/64*.5){done=true;c.style.transition='opacity 1s';c.style.opacity=0;confetti(100)}}
+  c.onpointerdown=e=>{down=true;sc(e)};addEventListener('pointerup',()=>down=false);c.onpointermove=sc;
+  /* voice */
+  const v=$('#voice');$('#play').onclick=()=>{if(v.paused){v.play().then(()=>{$('#play').textContent='⏸ Pause'}).catch(()=>{$('#vmsg').textContent=CFG.voiceMissing})}else{v.pause();$('#play').textContent='▶ Play my voice note'}};
+  v.onended=()=>$('#play').textContent='▶ Play my voice note';
+  v.onerror=()=>$('#vmsg').textContent=CFG.voiceMissing;
+  /* letter */
+  let typed=false;
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!typed){typed=true;let i=0;const L=$('#letter');
+    (function t(){L.textContent=CFG.letter.slice(0,++i);if(i<CFG.letter.length)setTimeout(t,45);else{$('#ask').style.display='block';}})()}},{threshold:.5}).observe($('#letter'));
+  /* yes / no */
+  $('#yes').onclick=()=>{$('#ask').innerHTML='<h2>Forever it is. I love you, Dhakshita 💞</h2>';confetti(300);fireworks()};
+  const no=$('#no');function run(){no.style.left=(Math.random()*200-100)+'px';no.style.top=(Math.random()*120-60)+'px'}
+  no.onpointerenter=run;no.onpointerdown=e=>{e.preventDefault();run()};no.onclick=run;
+  /* music */
+  $('#music').onclick=()=>{const a=$('#bgm');if(a.paused)startMusic();else{a.pause();$('#music').textContent='🔇'}};
+}
+function startMusic(){const a=$('#bgm');a.volume=.5;a.play().then(()=>$('#music').textContent='🔊').catch(()=>{})}
+
+/* confetti + fireworks */
+const fx=$('#fx'),f=fx.getContext('2d');let P=[];
+function fr(){fx.width=innerWidth;fx.height=innerHeight}fr();addEventListener('resize',fr);
+function confetti(n){for(let i=0;i<n;i++)P.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:-Math.random()*14-2,g:.3,l:120,c:`hsl(${330+Math.random()*50},90%,70%)`,s:5+Math.random()*5})}
+function fireworks(){let k=0;const id=setInterval(()=>{const cx=Math.random()*innerWidth,cy=Math.random()*innerHeight*.5,h=Math.random()*360;
+  for(let i=0;i<60;i++){const a=Math.random()*6.28,s=Math.random()*6;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.06,l:80,c:`hsl(${h},100%,70%)`,s:3})}
+  if(++k>25)clearInterval(id)},350)}
+(function draw(){requestAnimationFrame(draw);f.clearRect(0,0,fx.width,fx.height);
+  P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l--;f.globalAlpha=Math.min(1,p.l/40);f.fillStyle=p.c;f.fillRect(p.x,p.y,p.s,p.s)});f.globalAlpha=1})();
+</script>
+</body>
+</html>
